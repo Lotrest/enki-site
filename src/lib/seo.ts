@@ -1,0 +1,107 @@
+import { COMPANY, SITE_NAME, SITE_URL } from "@/lib/constants";
+import type { Article, ServiceItem } from "@/types";
+
+const PLACEHOLDER_SOCIALS = ["https://t.me/", "https://vk.com/"];
+
+function realSocialLinks() {
+  return [COMPANY.telegram, COMPANY.vk].filter(
+    (url) => url && !PLACEHOLDER_SOCIALS.includes(url),
+  );
+}
+
+export function organizationJsonLd() {
+  const sameAs = realSocialLinks();
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": `${SITE_URL}/#organization`,
+    name: SITE_NAME,
+    legalName: `ООО «${SITE_NAME}»`,
+    url: SITE_URL,
+    logo: `${SITE_URL}/icon.png`,
+    image: `${SITE_URL}/opengraph-image`,
+    email: COMPANY.email,
+    telephone: COMPANY.phone,
+    priceRange: "₽₽",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: COMPANY.address,
+      addressCountry: "RU",
+    },
+    areaServed: "RU",
+    taxID: COMPANY.inn,
+    vatID: COMPANY.kpp,
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "10:00",
+        closes: "19:00",
+      },
+    ],
+    ...(sameAs.length > 0 && { sameAs }),
+  };
+}
+
+export function serviceJsonLd(service: ServiceItem) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.title,
+    description: service.description,
+    provider: {
+      "@type": "LocalBusiness",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+    areaServed: "RU",
+    serviceType: service.category,
+    url: `${SITE_URL}/services/${service.slug}`,
+  };
+}
+
+export function articleJsonLd(article: Article) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.excerpt,
+    image: `${SITE_URL}/articles/${article.slug}/opengraph-image`,
+    datePublished: article.date,
+    dateModified: article.date,
+    articleSection: article.category,
+    author: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/icon.png`,
+      },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/articles/${article.slug}`,
+    },
+    url: `${SITE_URL}/articles/${article.slug}`,
+  };
+}
+
+export function breadcrumbJsonLd(items: { name: string; url: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
