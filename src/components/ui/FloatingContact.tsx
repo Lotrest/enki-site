@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Headset, Mail, MessageCircle, Send, X } from "lucide-react";
+import { Headset, Mail, MessageCircle, MessageSquare, Send, X } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { COMPANY } from "@/lib/constants";
 import { Modal } from "@/components/ui/Modal";
 import { ChatForm } from "@/components/forms/ChatForm";
@@ -47,6 +48,18 @@ export function FloatingContact() {
       label: "Telegram",
       icon: Send,
       href: COMPANY.telegram,
+    },
+    {
+      key: "whatsapp",
+      label: "WhatsApp",
+      icon: FaWhatsapp,
+      href: COMPANY.whatsapp,
+    },
+    {
+      key: "max",
+      label: "MAX",
+      icon: MessageSquare,
+      href: COMPANY.max,
     },
   ];
 

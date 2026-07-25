@@ -28,4 +28,6 @@ export const COMPANY = {
   kpp: "400001001",
   telegram: "https://t.me/",
   vk: "https://vk.com/",
+  whatsapp: "https://wa.me/74952301115",
+  max: "https://max.ru/",
 };

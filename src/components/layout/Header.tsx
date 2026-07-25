@@ -34,10 +34,10 @@ export function Header() {
     >
       <div
         className={cn(
-          "mx-auto flex w-full max-w-7xl items-center justify-between rounded-full px-4 transition-all duration-300 sm:px-6",
+          "mx-4 flex max-w-7xl items-center justify-between rounded-full px-4 transition-all duration-300 sm:px-6 lg:mx-auto",
           scrolled
-            ? "bg-graphite/80 shadow-lg shadow-black/10 backdrop-blur-xl h-16 mx-4 lg:mx-auto"
-            : "bg-graphite/40 backdrop-blur-md h-20 mx-4 lg:mx-auto",
+            ? "bg-graphite/80 shadow-lg shadow-black/10 backdrop-blur-xl h-16"
+            : "bg-graphite/40 backdrop-blur-md h-20",
         )}
       >
         <Link href="/" className="shrink-0" onClick={() => setOpen(false)}>
