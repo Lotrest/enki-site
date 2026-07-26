@@ -5,7 +5,7 @@ const h = (text: string): ArticleBlock => ({ type: "heading", text });
 const l = (items: string[]): ArticleBlock => ({ type: "list", items });
 const divider: ArticleBlock = { type: "divider" };
 
-export const articles: Article[] = [
+const articlesData: Article[] = [
   {
     slug: "kak-vybrat-kabel-dlya-kvartiry",
     title: "Как выбрать кабель для квартиры",
@@ -363,6 +363,8 @@ export const articles: Article[] = [
     ],
   },
 ];
+
+export const articles: Article[] = [...articlesData].sort((a, b) => (a.date < b.date ? 1 : -1));
 
 export function getArticleBySlug(slug: string) {
   return articles.find((article) => article.slug === slug);

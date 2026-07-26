@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# raw source photos kept only as a local reference for copying into public/
+/фотографии для экни/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
