@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { AnimatedReveal } from "@/components/ui/AnimatedReveal";
-import { BuildingArt } from "@/components/ui/BuildingArt";
+import { ArticleArt } from "@/components/ui/ArticleArt";
 import { formatDate } from "@/lib/utils";
 import { articles } from "@/lib/data/articles";
 
@@ -26,7 +26,7 @@ export function Articles() {
             <AnimatedReveal key={article.slug} delay={(index % 4) * 0.06}>
               <Link href={`/articles/${article.slug}`} className="group flex items-center gap-5 py-6 sm:gap-6">
                 <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl sm:h-24 sm:w-24">
-                  <BuildingArt id={`article-list-${article.slug}`} tone={article.coverTone} />
+                  <ArticleArt icon={article.icon} tone={article.coverTone} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-3 text-xs font-medium text-ink/45">

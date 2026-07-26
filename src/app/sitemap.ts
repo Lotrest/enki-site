@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/constants";
-import { services } from "@/lib/data/services";
+import { services, categorySlugs } from "@/lib/data/services";
 import { articles } from "@/lib/data/articles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -20,6 +20,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  const categoryRoutes: MetadataRoute.Sitemap = Object.values(categorySlugs).map((categorySlug) => ({
+    url: `${SITE_URL}/services/category/${categorySlug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
   const articleRoutes: MetadataRoute.Sitemap = articles.map((article) => ({
     url: `${SITE_URL}/articles/${article.slug}`,
     lastModified: article.date,
@@ -27,5 +34,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...articleRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...categoryRoutes, ...articleRoutes];
 }

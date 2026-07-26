@@ -49,7 +49,7 @@ export function serviceJsonLd(service: ServiceItem) {
     "@context": "https://schema.org",
     "@type": "Service",
     name: service.title,
-    description: service.description,
+    description: service.description.join(" "),
     provider: {
       "@type": "LocalBusiness",
       "@id": `${SITE_URL}/#organization`,

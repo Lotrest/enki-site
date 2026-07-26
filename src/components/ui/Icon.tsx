@@ -17,6 +17,7 @@ import {
   FileSearch,
   BookOpen,
   Lock,
+  Palette,
   type LucideIcon,
 } from "lucide-react";
 import type { ServiceItem, Advantage } from "@/types";
@@ -42,6 +43,7 @@ const icons: Record<IconName, LucideIcon> = {
   transparency: FileSearch,
   book: BookOpen,
   safety: Lock,
+  palette: Palette,
 };
 
 export function Icon({ name, className }: { name: IconName; className?: string }) {

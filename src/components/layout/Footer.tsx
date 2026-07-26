@@ -55,7 +55,7 @@ const columns: FooterColumn[] = [
 
 export function Footer() {
   return (
-    <footer className="bg-graphite pt-20 pb-10 text-white">
+    <footer id="footer" className="scroll-mt-24 bg-graphite pt-20 pb-10 text-white">
       <Container>
         <div className="grid gap-14 lg:grid-cols-[auto_1fr]">
           <div className="flex flex-col items-start gap-6">

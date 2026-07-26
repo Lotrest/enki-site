@@ -14,7 +14,6 @@ export const leadFormSchema = z.object({
     .min(10, "Введите корректный номер телефона")
     .regex(/^[+()0-9\s-]+$/, "Введите корректный номер телефона"),
   email: z.union([z.literal(""), z.string().trim().email("Введите корректный email")]).optional(),
-  company: z.string().trim().optional(),
   inn: z.string().trim().optional(),
   message: z.string().trim().optional(),
   serviceSlug: z.string().trim().optional(),

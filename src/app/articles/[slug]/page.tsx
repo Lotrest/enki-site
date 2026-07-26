@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Card } from "@/components/ui/Card";
-import { BuildingArt } from "@/components/ui/BuildingArt";
+import { ArticleArt } from "@/components/ui/ArticleArt";
 import { JsonLd } from "@/components/JsonLd";
 import { articleJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { articles, getArticleBySlug, getRelatedArticles } from "@/lib/data/articles";
@@ -58,7 +58,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
       <section className="relative isolate overflow-hidden bg-graphite pt-40 pb-20">
         <div className="absolute inset-0 -z-10 opacity-50">
-          <BuildingArt id={`article-hero-${article.slug}`} tone={article.coverTone} />
+          <ArticleArt icon={article.icon} tone={article.coverTone} />
         </div>
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-graphite via-graphite/85 to-graphite/40" />
         <Container>
@@ -79,11 +79,35 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <Container>
           <div className="mx-auto max-w-2xl">
             <Card className="prose prose-neutral max-w-none">
-              {article.content.map((paragraph, index) => (
-                <p key={index} className="text-base leading-relaxed text-ink/75 [&:not(:last-child)]:mb-5">
-                  {paragraph}
-                </p>
-              ))}
+              {article.content.map((block, index) => {
+                if (block.type === "heading") {
+                  return (
+                    <h2 key={index} className="text-xl font-semibold text-ink [&:not(:first-child)]:mt-8">
+                      {block.text}
+                    </h2>
+                  );
+                }
+                if (block.type === "list") {
+                  return (
+                    <ul key={index} className="mt-4 space-y-2.5">
+                      {block.items.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5 text-base leading-relaxed text-ink/75">
+                          <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-primary" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  );
+                }
+                if (block.type === "divider") {
+                  return <hr key={index} className="my-8 border-black/[0.08]" />;
+                }
+                return (
+                  <p key={index} className="mt-4 text-base leading-relaxed text-ink/75 first:mt-0">
+                    {block.text}
+                  </p>
+                );
+              })}
             </Card>
           </div>
         </Container>
@@ -98,7 +122,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 <Link key={item.slug} href={`/articles/${item.slug}`} className="group block h-full">
                   <Card className="flex h-full flex-col overflow-hidden p-0 hover:-translate-y-1 hover:shadow-xl">
                     <div className="relative aspect-[16/10] overflow-hidden">
-                      <BuildingArt id={`related-${item.slug}`} tone={item.coverTone} />
+                      <ArticleArt icon={item.icon} tone={item.coverTone} />
                     </div>
                     <div className="flex flex-1 flex-col p-6">
                       <div className="flex items-center gap-3 text-xs font-medium text-ink/45">

@@ -22,13 +22,7 @@ export function Documents() {
         <AnimatedReveal delay={0.1} className="mt-16">
           <Carousel
             slides={documents.map((doc) => (
-              <DocumentPage key={doc.title} title={doc.title} type={doc.type} />
-            ))}
-            captions={documents.map((doc) => (
-              <div key={doc.title}>
-                <h3 className="text-base font-semibold text-ink">{doc.title}</h3>
-                <p className="mx-auto mt-1.5 max-w-sm text-sm leading-relaxed text-ink/60">{doc.description}</p>
-              </div>
+              <DocumentPage key={doc.title} title={doc.title} image={doc.image} />
             ))}
           />
         </AnimatedReveal>

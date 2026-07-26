@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Loader2 } from "lucide-react";
@@ -109,15 +110,6 @@ export function LeadForm({
         {errors.email && <p className={errorClass}>{errors.email.message}</p>}
       </div>
 
-      {!compact && (
-        <div className="sm:col-span-1">
-          <label className={labelClass} htmlFor="lead-company">
-            Организация
-          </label>
-          <input id="lead-company" className={fieldClass} placeholder="Необязательно" {...register("company")} />
-        </div>
-      )}
-
       <div className="sm:col-span-2">
         <label className={labelClass} htmlFor="lead-message">
           Ваш вопрос
@@ -132,10 +124,35 @@ export function LeadForm({
       </div>
 
       <div className="sm:col-span-2">
-        <label className={cn("flex items-start gap-3 text-xs leading-relaxed", dark ? "text-white/60" : "text-ink/60")}>
-          <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-primary" {...register("consent")} />
-          Даю согласие на обработку персональных данных в соответствии с политикой конфиденциальности
-        </label>
+        <div className={cn("flex items-start gap-3 text-xs leading-relaxed", dark ? "text-white/60" : "text-ink/60")}>
+          <input
+            type="checkbox"
+            id="lead-consent"
+            className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+            {...register("consent")}
+          />
+          <label htmlFor="lead-consent">
+            Даю согласие на{" "}
+            <Link
+              href="/consent"
+              target="_blank"
+              rel="noreferrer"
+              className={cn("underline underline-offset-2", dark ? "hover:text-white" : "hover:text-ink")}
+            >
+              обработку персональных данных
+            </Link>{" "}
+            в соответствии с{" "}
+            <Link
+              href="/privacy"
+              target="_blank"
+              rel="noreferrer"
+              className={cn("underline underline-offset-2", dark ? "hover:text-white" : "hover:text-ink")}
+            >
+              политикой конфиденциальности
+            </Link>{" "}
+            *
+          </label>
+        </div>
         {errors.consent && <p className={errorClass}>{errors.consent.message}</p>}
       </div>
 

@@ -101,16 +101,19 @@ export function FloatingContact() {
             ))}
         </AnimatePresence>
 
-        <button
-          onClick={() => setOpen((v) => !v)}
-          aria-label={open ? "Закрыть меню связи" : "Связаться с нами"}
-          aria-expanded={open}
-          className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent text-white shadow-xl shadow-primary/30 transition-transform hover:scale-105 active:scale-95"
-        >
-          <motion.span animate={{ rotate: open ? 135 : 0 }} transition={{ duration: 0.2 }}>
-            {open ? <X className="h-6 w-6" /> : <Headset className="h-6 w-6" />}
-          </motion.span>
-        </button>
+        <div className="relative">
+          {!open && <span className="absolute inset-0 animate-ping rounded-full bg-primary opacity-75" />}
+          <button
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? "Закрыть меню связи" : "Связаться с нами"}
+            aria-expanded={open}
+            className="relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent text-white shadow-xl shadow-primary/30 transition-transform hover:scale-105 active:scale-95"
+          >
+            <motion.span animate={{ rotate: open ? 135 : 0 }} transition={{ duration: 0.2 }}>
+              {open ? <X className="h-6 w-6" /> : <Headset className="h-6 w-6" />}
+            </motion.span>
+          </button>
+        </div>
       </div>
 
       <Modal open={modal === "chat"} onClose={() => setModal(null)} title="Онлайн-чат на сайте" tone="primary">
