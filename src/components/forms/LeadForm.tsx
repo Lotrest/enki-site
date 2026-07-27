@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -9,6 +9,7 @@ import { applicantTypes, leadFormSchema, type LeadFormValues } from "@/lib/valid
 import { submitLead } from "@/lib/api/leads";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { PREFILL_LEAD_EVENT } from "@/lib/events";
 
 const inputClasses =
   "w-full rounded-2xl border border-black/10 bg-white px-4 py-3 text-sm text-ink placeholder:text-ink/40 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20";
@@ -32,11 +33,21 @@ export function LeadForm({
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<LeadFormValues>({
     resolver: zodResolver(leadFormSchema),
     defaultValues: { serviceSlug, applicantType: "individual" },
   });
+
+  useEffect(() => {
+    function handlePrefill(event: Event) {
+      const message = (event as CustomEvent<string>).detail;
+      setValue("message", message);
+    }
+    window.addEventListener(PREFILL_LEAD_EVENT, handlePrefill);
+    return () => window.removeEventListener(PREFILL_LEAD_EVENT, handlePrefill);
+  }, [setValue]);
 
   const fieldClass = dark ? inputClassesDark : inputClasses;
   const labelClass = cn("mb-1.5 block text-sm font-medium", dark ? "text-white/80" : "text-ink/80");

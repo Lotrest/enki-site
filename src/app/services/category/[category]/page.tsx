@@ -6,32 +6,18 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
-import { Marquee } from "@/components/ui/Marquee";
 import { AnimatedReveal } from "@/components/ui/AnimatedReveal";
 import { LeadForm } from "@/components/forms/LeadForm";
-import { Pricing } from "@/components/sections/Pricing";
-import { Calculator } from "@/components/sections/Calculator";
-import { HouseCalculator } from "@/components/sections/HouseCalculator";
-import { CommercialCalculator } from "@/components/sections/CommercialCalculator";
-import { Faq } from "@/components/sections/Faq";
-import { Checklist } from "@/components/sections/Checklist";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { categorySlugs, getCategoryByCategorySlug, getServicesByCategorySlug } from "@/lib/data/services";
 import { SITE_URL } from "@/lib/constants";
-import { cn } from "@/lib/utils";
 
 const categoryHeroImages: Record<string, string> = {
-  [categorySlugs["Квартиры и апартаменты"]]: "/images/photos/apartment-empty.jpg",
-  [categorySlugs["Дома, коттеджи, таунхаусы, особняки"]]: "/images/photos/site-residential.jpg",
-  [categorySlugs["Коммерческие здания"]]: "/images/photos/office-facade.jpg",
+  [categorySlugs["Коммерческие, административные, муниципальные и гос. объекты"]]: "/images/photos/office-facade.jpg",
+  [categorySlugs["Жилые дома, коттеджи, дачи и квартиры"]]: "/images/photos/apartment-empty.jpg",
+  [categorySlugs["Инженерные изыскания"]]: "/images/photos/site-residential.jpg",
 };
-
-// Repeated so a single track is always wider than the viewport — otherwise the marquee runs out of content and visibly jumps before looping.
-const flatsTickerItems = Array.from({ length: 6 }, () => [
-  "Специалисты НОСТРОЙ и НОПРИЗ",
-  "Акция: приёмка квартиры от застройщика бесплатно",
-]).flat();
 
 export function generateStaticParams() {
   return Object.values(categorySlugs).map((category) => ({ category }));
@@ -59,9 +45,6 @@ export default async function ServiceCategoryPage({ params }: { params: Promise<
   if (!category) notFound();
 
   const items = getServicesByCategorySlug(categorySlug);
-  const isFlats = categorySlug === categorySlugs["Квартиры и апартаменты"];
-  const isHomes = categorySlug === categorySlugs["Дома, коттеджи, таунхаусы, особняки"];
-  const isCommercial = categorySlug === categorySlugs["Коммерческие здания"];
   const heroImage = categoryHeroImages[categorySlug];
 
   return (
@@ -74,7 +57,7 @@ export default async function ServiceCategoryPage({ params }: { params: Promise<
         ])}
       />
 
-      <section className={cn("relative isolate overflow-hidden bg-graphite pt-40", !isFlats && "pb-24")}>
+      <section className="relative isolate overflow-hidden bg-graphite pt-40 pb-24">
         {heroImage && (
           <div className="absolute inset-0 -z-10">
             <Image
@@ -89,7 +72,7 @@ export default async function ServiceCategoryPage({ params }: { params: Promise<
             <div className="absolute inset-0 bg-gradient-to-r from-graphite/70 via-graphite/10 to-transparent" />
           </div>
         )}
-        <Container className={isFlats ? "pb-20" : undefined}>
+        <Container>
           <Link href="/#services" className="inline-flex items-center gap-2 text-sm font-medium text-white/60 hover:text-white">
             <ArrowLeft className="h-4 w-4" /> Все услуги
           </Link>
@@ -98,7 +81,6 @@ export default async function ServiceCategoryPage({ params }: { params: Promise<
             Полный перечень услуг строительного контроля и экспертизы для этого типа объектов.
           </p>
         </Container>
-        {isFlats && <Marquee items={flatsTickerItems} />}
       </section>
 
       <section className="bg-bg py-20 sm:py-28">
@@ -127,42 +109,17 @@ export default async function ServiceCategoryPage({ params }: { params: Promise<
         </Container>
       </section>
 
-      {isFlats && (
-        <>
-          <Pricing showCta={false} />
-          <Calculator />
-          <Faq />
-          <Checklist />
-        </>
-      )}
-
-      {isHomes && (
-        <>
-          <Pricing showCta={false} />
-          <HouseCalculator />
-        </>
-      )}
-
-      {isCommercial && (
-        <>
-          <Pricing showCta={false} />
-          <CommercialCalculator />
-        </>
-      )}
-
-      {!isFlats && (
-        <section id="request" className="bg-white py-20 sm:py-28">
-          <Container>
-            <div className="mx-auto max-w-2xl text-center">
-              <h2 className="text-3xl font-semibold text-ink">Оставить заявку</h2>
-              <p className="mt-3 text-ink/60">Расскажите о задаче — подберём подходящую услугу и уточним детали за 15 минут.</p>
-            </div>
-            <Card className="mx-auto mt-10 max-w-3xl">
-              <LeadForm />
-            </Card>
-          </Container>
-        </section>
-      )}
+      <section id="request" className="bg-white py-20 sm:py-28">
+        <Container>
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-3xl font-semibold text-ink">Оставить заявку</h2>
+            <p className="mt-3 text-ink/60">Расскажите о задаче — подберём подходящую услугу и уточним детали за 15 минут.</p>
+          </div>
+          <Card className="mx-auto mt-10 max-w-3xl">
+            <LeadForm />
+          </Card>
+        </Container>
+      </section>
     </>
   );
 }

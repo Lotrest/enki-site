@@ -9,7 +9,7 @@ export interface ServiceItem {
   title: string;
   shortDescription: string;
   description: string[];
-  icon: "key" | "shield" | "search" | "home" | "hammer" | "flask" | "building" | "file" | "scale" | "ruler" | "palette";
+  icon: "key" | "shield" | "search" | "home" | "hammer" | "flask" | "building" | "file" | "scale" | "ruler";
   steps?: { title: string; description: string }[];
   secondaryLabel?: string;
   secondaryItems?: string[];
@@ -28,7 +28,6 @@ export interface ServiceItem {
   benefitsLabel?: string;
   benefits?: string[];
   hideLeadForm?: boolean;
-  heroTone?: "orange" | "graphite" | "mixed";
 }
 
 export interface PricingPlan {
@@ -51,20 +50,6 @@ export interface DocumentItem {
   description: string;
   type: "СРО" | "Реестр" | "Допуск" | "Устав" | "Страхование";
   image: string;
-}
-
-export interface FaqItem {
-  question: string;
-  intro?: string;
-  bulletsLabel?: string;
-  bullets?: string[];
-  outro?: string;
-}
-
-export interface ChecklistGroup {
-  title: string;
-  subtitle: string;
-  items: { label?: string; text: string }[];
 }
 
 export type ArticleBlock =

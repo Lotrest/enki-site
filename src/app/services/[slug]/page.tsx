@@ -6,12 +6,12 @@ import { Container } from "@/components/ui/Container";
 import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 import { BuildingArt } from "@/components/ui/BuildingArt";
-import { ServiceArt } from "@/components/ui/ServiceArt";
 import { AnimatedReveal } from "@/components/ui/AnimatedReveal";
 import { LeadForm } from "@/components/forms/LeadForm";
+import { ServiceCalculator } from "@/components/sections/ServiceCalculator";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
-import { getRelatedServices, getServiceBySlug, services } from "@/lib/data/services";
+import { CAT_COMMERCIAL, CAT_RESIDENTIAL, getRelatedServices, getServiceBySlug, services } from "@/lib/data/services";
 import { SITE_URL } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
@@ -47,6 +47,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (!service) notFound();
 
   const related = getRelatedServices(slug);
+  const showCalculator = service.category === CAT_COMMERCIAL || service.category === CAT_RESIDENTIAL;
+  const categoryServices = showCalculator ? services.filter((item) => item.category === service.category) : [];
 
   const hasSteps = !!service.steps?.length;
   const hasGroups = !!service.groups?.length;
@@ -67,11 +69,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <section className="relative isolate overflow-hidden bg-graphite pt-40 pb-24">
         <div className="absolute inset-0 -z-10 opacity-50">
-          {service.heroTone ? (
-            <ServiceArt icon={service.icon} tone={service.heroTone} />
-          ) : (
-            <BuildingArt id={`service-hero-${service.slug}`} tone="graphite" />
-          )}
+          <BuildingArt id={`service-hero-${service.slug}`} tone="graphite" />
         </div>
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-graphite via-graphite/85 to-graphite/40" />
         <Container>
@@ -238,6 +236,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </div>
         </Container>
       </section>
+
+      {showCalculator && <ServiceCalculator services={categoryServices} initialSlug={service.slug} />}
 
       {!service.hideLeadForm && (
         <section id="request" className="bg-white py-20 sm:py-28">

@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { pricingPlans } from "@/lib/data/pricing";
 
-export function Pricing({ showCta = true }: { showCta?: boolean }) {
+export function Pricing() {
   return (
     <section id="pricing" className="scroll-mt-24 bg-graphite py-24 sm:py-32">
       <Container>
@@ -41,11 +41,9 @@ export function Pricing({ showCta = true }: { showCta?: boolean }) {
                   {plan.result}
                 </p>
 
-                {showCta && (
-                  <Button href="/#contacts" variant="primary" className="mt-8 justify-center">
-                    Оставить заявку
-                  </Button>
-                )}
+                <Button href="/#contacts" variant="primary" className="mt-8 justify-center">
+                  Оставить заявку
+                </Button>
               </Card>
             </AnimatedReveal>
           ))}
