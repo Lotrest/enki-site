@@ -1,10 +1,10 @@
 import { COMPANY, SITE_NAME, SITE_URL } from "@/lib/constants";
 import type { Article, ServiceItem } from "@/types";
 
-const PLACEHOLDER_SOCIALS = ["https://t.me/", "https://vk.com/"];
+const PLACEHOLDER_SOCIALS = ["https://t.me/", "https://vk.com/", "https://max.ru/"];
 
 function realSocialLinks() {
-  return [COMPANY.telegram, COMPANY.vk].filter(
+  return [COMPANY.telegram, COMPANY.vk, COMPANY.max].filter(
     (url) => url && !PLACEHOLDER_SOCIALS.includes(url),
   );
 }

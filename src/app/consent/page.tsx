@@ -1,11 +1,22 @@
 import type { Metadata } from "next";
 import { LegalLayout } from "@/components/legal/LegalLayout";
+import { SITE_URL } from "@/lib/constants";
+
+const title = "Согласие на обработку персональных данных";
+const description = "Согласие на обработку персональных данных компании ЭНКИ.";
 
 export const metadata: Metadata = {
-  title: "Согласие на обработку персональных данных",
-  description: "Согласие на обработку персональных данных компании ЭНКИ.",
+  title,
+  description,
   alternates: { canonical: "/consent" },
   robots: { index: true, follow: true },
+  openGraph: {
+    title,
+    description,
+    url: `${SITE_URL}/consent`,
+    type: "website",
+    images: [{ url: `${SITE_URL}/opengraph-image`, width: 1200, height: 630 }],
+  },
 };
 
 export default function ConsentPage() {

@@ -36,10 +36,20 @@ export async function generateMetadata({
   const category = getCategoryByCategorySlug(categorySlug);
   if (!category) return {};
 
+  const metaTitle = categoryMetaTitles[category] ?? category;
+  const description = `Услуги строительного контроля и экспертизы: ${category.toLowerCase()}.`;
+
   return {
-    title: categoryMetaTitles[category] ?? category,
-    description: `Услуги строительного контроля и экспертизы: ${category.toLowerCase()}.`,
+    title: metaTitle,
+    description,
     alternates: { canonical: `/services/category/${categorySlug}` },
+    openGraph: {
+      title: metaTitle,
+      description,
+      url: `${SITE_URL}/services/category/${categorySlug}`,
+      type: "website",
+      images: [{ url: `${SITE_URL}/opengraph-image`, width: 1200, height: 630 }],
+    },
   };
 }
 

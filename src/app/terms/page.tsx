@@ -1,11 +1,22 @@
 import type { Metadata } from "next";
 import { LegalLayout } from "@/components/legal/LegalLayout";
+import { SITE_URL } from "@/lib/constants";
+
+const title = "Пользовательское соглашение";
+const description = "Пользовательское соглашение сайта компании ЭНКИ.";
 
 export const metadata: Metadata = {
-  title: "Пользовательское соглашение",
-  description: "Пользовательское соглашение сайта компании ЭНКИ.",
+  title,
+  description,
   alternates: { canonical: "/terms" },
   robots: { index: true, follow: true },
+  openGraph: {
+    title,
+    description,
+    url: `${SITE_URL}/terms`,
+    type: "website",
+    images: [{ url: `${SITE_URL}/opengraph-image`, width: 1200, height: 630 }],
+  },
 };
 
 export default function TermsPage() {

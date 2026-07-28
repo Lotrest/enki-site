@@ -25,8 +25,8 @@ export const COMPANY = {
   ogrn: "1244000006326",
   inn: "4000016047",
   kpp: "400001001",
-  telegram: "https://t.me/",
+  telegram: "https://t.me/+79067000335",
   vk: "https://vk.com/",
   whatsapp: "https://wa.me/74952301115",
-  max: "https://max.ru/",
+  max: "https://max.ru/u/f9LHodD0cOLARh8eHaXl3-N7Hf8-qGOcbCVwNIVosRxr_ZIYV0ChaNbiRaI",
 };
