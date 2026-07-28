@@ -64,7 +64,13 @@ export function ServiceCalculator({ services, initialSlug }: { services: Service
     <section id="calculator" className="scroll-mt-24 bg-bg py-20 sm:py-28">
       <Container>
         <AnimatedReveal>
-          <SectionHeading eyebrow="Калькулятор" title="Рассчитайте стоимость" align="center" className="mx-auto" />
+          <SectionHeading
+            eyebrow="Калькулятор"
+            title="Рассчитайте стоимость"
+            description="Заполните параметры объекта, чтобы рассчитать примерную стоимость услуги."
+            align="center"
+            className="mx-auto"
+          />
         </AnimatedReveal>
 
         <AnimatedReveal delay={0.1}>

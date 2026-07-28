@@ -6,11 +6,10 @@ import { RotatingBadge } from "@/components/ui/RotatingBadge";
 import { Marquee } from "@/components/ui/Marquee";
 
 const checklist = [
-  "Строительный контроль",
-  "Технический надзор",
-  "Приёмка квартир, домов и зданий",
-  "Проектирование и дизайн помещений",
-  "Разработка строительной документации",
+  "Независимость (СРО по изысканиям, проектированию, строительству, НОСТРОЙ). Судебные эксперты",
+  "Заключения для судов и Гос.органов, которые принимают",
+  "Инструментальные обследования — неопровержимые доказательства",
+  "Укладываемся в ваш бюджет, соблюдая сроки и качество",
 ];
 
 const tickerItems = [
@@ -50,8 +49,14 @@ export function Hero() {
 
             <AnimatedReveal delay={0.08}>
               <h1 className="max-w-2xl text-4xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                Компания «ЭНКИ»
+                ЭНКИ — Экспертиза, Надзор, Контроль, Инжиниринг
               </h1>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">
+                Одна компания — полный спектр услуг для строительства и решения споров.
+              </p>
+              <p className="mt-3 max-w-xl text-sm font-medium text-white/60">
+                Работаем по Москве и Московской области, возможно срочное исполнение от 1 дня
+              </p>
             </AnimatedReveal>
 
             <AnimatedReveal delay={0.16}>
