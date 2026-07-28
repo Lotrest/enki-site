@@ -35,14 +35,6 @@ export interface ServiceItem {
   hideLeadForm?: boolean;
 }
 
-export interface PricingPlan {
-  slug: string;
-  name: string;
-  tagline: string;
-  features: string[];
-  result: string;
-}
-
 export interface Advantage {
   title: string;
   description: string;

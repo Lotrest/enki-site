@@ -1,6 +1,5 @@
 import { Hero } from "@/components/sections/Hero";
 import { Services } from "@/components/sections/Services";
-import { Pricing } from "@/components/sections/Pricing";
 import { Advantages } from "@/components/sections/Advantages";
 import { Documents } from "@/components/sections/Documents";
 import { Articles } from "@/components/sections/Articles";
@@ -15,7 +14,6 @@ export default function Home() {
       <JsonLd data={organizationJsonLd()} />
       <Hero />
       <Services />
-      <Pricing />
       <Contacts />
       <Advantages />
       <Documents />

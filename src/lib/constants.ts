@@ -9,7 +9,6 @@ export const SITE_URL = "https://sk-enkistroy.ru";
 export const NAV_ITEMS: NavItem[] = [
   { label: "Главная", href: "/#home" },
   { label: "Услуги", href: "/#services" },
-  { label: "Тарифы", href: "/#pricing" },
   { label: "Преимущества", href: "/#advantages" },
   { label: "Документы", href: "/#documents" },
   { label: "Статьи", href: "/#articles" },
