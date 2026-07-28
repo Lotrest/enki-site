@@ -7,6 +7,9 @@ export interface ServiceItem {
   slug: string;
   category: string;
   title: string;
+  heroTitle?: string;
+  metaTitle?: string;
+  metaDescription?: string;
   shortDescription: string;
   description: string[];
   icon: "key" | "shield" | "search" | "home" | "hammer" | "flask" | "building" | "file" | "scale" | "ruler";
@@ -27,6 +30,8 @@ export interface ServiceItem {
   checks?: string[];
   benefitsLabel?: string;
   benefits?: string[];
+  faq?: { question: string; answer: string }[];
+  relatedSlugs?: string[];
   hideLeadForm?: boolean;
 }
 

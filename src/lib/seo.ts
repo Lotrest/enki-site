@@ -9,6 +9,10 @@ function realSocialLinks() {
   );
 }
 
+function stripMarkdownLinks(text: string) {
+  return text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+}
+
 export function organizationJsonLd() {
   const sameAs = realSocialLinks();
 
@@ -45,11 +49,16 @@ export function organizationJsonLd() {
 }
 
 export function serviceJsonLd(service: ServiceItem) {
+  const description =
+    service.description.length > 0
+      ? stripMarkdownLinks(service.description.join(" "))
+      : service.metaDescription ?? service.shortDescription;
+
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     name: service.title,
-    description: service.description.join(" "),
+    description,
     provider: {
       "@type": "LocalBusiness",
       "@id": `${SITE_URL}/#organization`,
@@ -90,6 +99,21 @@ export function articleJsonLd(article: Article) {
       "@id": `${SITE_URL}/articles/${article.slug}`,
     },
     url: `${SITE_URL}/articles/${article.slug}`,
+  };
+}
+
+export function faqJsonLd(items: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
   };
 }
 

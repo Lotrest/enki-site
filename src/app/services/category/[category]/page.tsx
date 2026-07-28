@@ -19,6 +19,10 @@ const categoryHeroImages: Record<string, string> = {
   [categorySlugs["Инженерные изыскания"]]: "/images/photos/site-residential.jpg",
 };
 
+const categoryMetaTitles: Record<string, string> = {
+  ["Коммерческие, административные, муниципальные и гос. объекты"]: "Коммерческие и гос. объекты",
+};
+
 export function generateStaticParams() {
   return Object.values(categorySlugs).map((category) => ({ category }));
 }
@@ -33,7 +37,7 @@ export async function generateMetadata({
   if (!category) return {};
 
   return {
-    title: category,
+    title: categoryMetaTitles[category] ?? category,
     description: `Услуги строительного контроля и экспертизы: ${category.toLowerCase()}.`,
     alternates: { canonical: `/services/category/${categorySlug}` },
   };

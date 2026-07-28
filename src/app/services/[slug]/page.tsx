@@ -7,16 +7,49 @@ import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 import { BuildingArt } from "@/components/ui/BuildingArt";
 import { AnimatedReveal } from "@/components/ui/AnimatedReveal";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { ServiceCalculator } from "@/components/sections/ServiceCalculator";
+import { ServiceFaq } from "@/components/sections/ServiceFaq";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
-import { CAT_COMMERCIAL, CAT_RESIDENTIAL, getRelatedServices, getServiceBySlug, services } from "@/lib/data/services";
+import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/seo";
+import {
+  CAT_COMMERCIAL,
+  CAT_RESIDENTIAL,
+  CAT_SURVEYS,
+  categorySlugs,
+  getRelatedServices,
+  getServiceBySlug,
+  services,
+} from "@/lib/data/services";
 import { SITE_URL } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
+}
+
+function renderTextWithLinks(text: string) {
+  const regex = /\[([^\]]+)\]\(([^)]+)\)/g;
+  const nodes: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = regex.exec(text)) !== null) {
+    if (match.index > lastIndex) nodes.push(text.slice(lastIndex, match.index));
+    nodes.push(
+      <Link
+        key={match.index}
+        href={match[2]}
+        className="font-medium text-accent underline underline-offset-2 hover:text-white"
+      >
+        {match[1]}
+      </Link>,
+    );
+    lastIndex = match.index + match[0].length;
+  }
+  if (lastIndex < text.length) nodes.push(text.slice(lastIndex));
+  return nodes;
 }
 
 export async function generateMetadata({
@@ -28,13 +61,16 @@ export async function generateMetadata({
   const service = getServiceBySlug(slug);
   if (!service) return {};
 
+  const metaTitle = service.metaTitle ?? service.heroTitle ?? service.title;
+  const metaDescription = service.metaDescription ?? service.shortDescription;
+
   return {
-    title: service.title,
-    description: service.shortDescription,
+    title: metaTitle,
+    description: metaDescription,
     alternates: { canonical: `/services/${service.slug}` },
     openGraph: {
-      title: service.title,
-      description: service.shortDescription,
+      title: metaTitle,
+      description: metaDescription,
       url: `${SITE_URL}/services/${service.slug}`,
       type: "website",
     },
@@ -50,6 +86,18 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const showCalculator = service.category === CAT_COMMERCIAL || service.category === CAT_RESIDENTIAL;
   const categoryServices = showCalculator ? services.filter((item) => item.category === service.category) : [];
 
+  const categorySlug = categorySlugs[service.category];
+  const backHref = categorySlug ? `/services/category/${categorySlug}` : "/#services";
+  const backLabel = categorySlug ? "Все услуги категории" : "Все услуги";
+
+  const relatedHrefs = new Set(related.map((item) => `/services/${item.slug}`));
+  const hubLinks = showCalculator
+    ? [
+        { label: "Инженерные изыскания", href: `/services/category/${categorySlugs[CAT_SURVEYS]}` },
+        { label: "Юридическое сопровождение", href: "/services/yuridicheskoe-soprovozhdenie" },
+      ].filter((hub) => !relatedHrefs.has(hub.href))
+    : [];
+
   const hasSteps = !!service.steps?.length;
   const hasGroups = !!service.groups?.length;
   const hasSecondary = !!service.secondaryItems?.length;
@@ -63,9 +111,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         data={breadcrumbJsonLd([
           { name: "Главная", url: SITE_URL },
           { name: "Услуги", url: `${SITE_URL}/#services` },
+          ...(categorySlug ? [{ name: service.category, url: `${SITE_URL}${backHref}` }] : []),
           { name: service.title, url: `${SITE_URL}/services/${service.slug}` },
         ])}
       />
+      {service.faq && service.faq.length > 0 && <JsonLd data={faqJsonLd(service.faq)} />}
 
       <section className="relative isolate overflow-hidden bg-graphite pt-40 pb-24">
         <div className="absolute inset-0 -z-10 opacity-50">
@@ -73,16 +123,16 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-graphite via-graphite/85 to-graphite/40" />
         <Container>
-          <Link href="/#services" className="inline-flex items-center gap-2 text-sm font-medium text-white/60 hover:text-white">
-            <ArrowLeft className="h-4 w-4" /> Все услуги
+          <Link href={backHref} className="inline-flex items-center gap-2 text-sm font-medium text-white/60 hover:text-white">
+            <ArrowLeft className="h-4 w-4" /> {backLabel}
           </Link>
           <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-accent">{service.category}</p>
           <h1 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-            {service.title}
+            {service.heroTitle ?? service.title}
           </h1>
           <div className="mt-5 max-w-xl space-y-4 text-lg leading-relaxed text-white/65">
             {service.description.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <p key={paragraph}>{renderTextWithLinks(paragraph)}</p>
             ))}
           </div>
         </Container>
@@ -239,6 +289,21 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       {showCalculator && <ServiceCalculator services={categoryServices} initialSlug={service.slug} />}
 
+      {service.faq && service.faq.length > 0 && (
+        <section className="bg-white py-20 sm:py-28">
+          <Container>
+            <AnimatedReveal>
+              <SectionHeading eyebrow="FAQ" title="Частые вопросы" align="center" className="mx-auto" />
+            </AnimatedReveal>
+            <AnimatedReveal delay={0.1}>
+              <div className="mx-auto mt-12 max-w-2xl">
+                <ServiceFaq items={service.faq} />
+              </div>
+            </AnimatedReveal>
+          </Container>
+        </section>
+      )}
+
       {!service.hideLeadForm && (
         <section id="request" className="bg-white py-20 sm:py-28">
           <Container>
@@ -276,6 +341,19 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 </Link>
               ))}
             </div>
+            {hubLinks.length > 0 && (
+              <p className="mt-8 text-sm text-ink/60">
+                Смотрите также:{" "}
+                {hubLinks.map((hub, index) => (
+                  <span key={hub.href}>
+                    <Link href={hub.href} className="font-medium text-primary-dark hover:underline">
+                      {hub.label}
+                    </Link>
+                    {index < hubLinks.length - 1 ? " · " : ""}
+                  </span>
+                ))}
+              </p>
+            )}
           </Container>
         </section>
       )}
