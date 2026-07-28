@@ -23,6 +23,15 @@ const categoryMetaTitles: Record<string, string> = {
   ["Коммерческие, административные, муниципальные и гос. объекты"]: "Коммерческие и гос. объекты",
 };
 
+const categoryMetaDescriptions: Record<string, string> = {
+  ["Коммерческие, административные, муниципальные и гос. объекты"]:
+    "Строительная экспертиза и технический надзор для коммерческих, административных и государственных объектов: обследование, стройконтроль, поверочные расчёты.",
+  ["Жилые дома, коттеджи, дачи и квартиры"]:
+    "Экспертиза и строительный контроль для квартир, домов и коттеджей: приёмка от застройщика, экспертиза залива и пожара, перепланировки, качества ремонта.",
+  ["Инженерные изыскания"]:
+    "Инженерные изыскания в Москве и области: геологические, геодезические, экологические и технические. Отчёты для проектирования и прохождения экспертизы.",
+};
+
 export function generateStaticParams() {
   return Object.values(categorySlugs).map((category) => ({ category }));
 }
@@ -37,7 +46,8 @@ export async function generateMetadata({
   if (!category) return {};
 
   const metaTitle = categoryMetaTitles[category] ?? category;
-  const description = `Услуги строительного контроля и экспертизы: ${category.toLowerCase()}.`;
+  const description =
+    categoryMetaDescriptions[category] ?? `Услуги строительного контроля и экспертизы: ${category.toLowerCase()}.`;
 
   return {
     title: metaTitle,

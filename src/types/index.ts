@@ -66,6 +66,8 @@ export type ArticleBlock =
 export interface Article {
   slug: string;
   title: string;
+  metaTitle?: string;
+  metaDescription?: string;
   excerpt: string;
   content: ArticleBlock[];
   category: string;

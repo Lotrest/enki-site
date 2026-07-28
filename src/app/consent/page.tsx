@@ -3,7 +3,8 @@ import { LegalLayout } from "@/components/legal/LegalLayout";
 import { SITE_URL } from "@/lib/constants";
 
 const title = "Согласие на обработку персональных данных";
-const description = "Согласие на обработку персональных данных компании ЭНКИ.";
+const description =
+  "Согласие на обработку персональных данных ООО «ЭНКИ»: цели и состав обрабатываемых данных, срок действия согласия и порядок его отзыва.";
 
 export const metadata: Metadata = {
   title,
@@ -21,7 +22,11 @@ export const metadata: Metadata = {
 
 export default function ConsentPage() {
   return (
-    <LegalLayout title="Согласие на обработку данных ООО «ЭНКИ»">
+    <LegalLayout
+      title="Согласие на обработку данных ООО «ЭНКИ»"
+      path="/consent"
+      breadcrumbName="Согласие на обработку персональных данных"
+    >
       <p>
         Нажимая кнопку «Отправить», я даю свое согласие ООО «ЭНКИ» (ИНН 4 000 016 047, ОГРН 1 244 000 006 326),
         расположенному по адресу 249 025, Калужская область, деревня Кабицыно, мкр. Молодёжный, д. 1А, пом. 2А, на

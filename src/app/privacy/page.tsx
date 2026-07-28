@@ -3,7 +3,8 @@ import { LegalLayout } from "@/components/legal/LegalLayout";
 import { SITE_URL } from "@/lib/constants";
 
 const title = "Политика конфиденциальности";
-const description = "Политика обработки персональных данных компании ЭНКИ.";
+const description =
+  "Политика конфиденциальности ООО «ЭНКИ»: какие персональные данные мы собираем, как их обрабатываем, храним и защищаем, и какие права есть у пользователя.";
 
 export const metadata: Metadata = {
   title,
@@ -21,7 +22,12 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalLayout title="Политика конфиденциальности ООО «ЭНКИ»" subtitle="Действует с момента публикации на сайте">
+    <LegalLayout
+      title="Политика конфиденциальности ООО «ЭНКИ»"
+      subtitle="Действует с момента публикации на сайте"
+      path="/privacy"
+      breadcrumbName="Политика конфиденциальности"
+    >
       <p>
         Настоящая Политика конфиденциальности (далее — Политика) является документом ООО «ЭНКИ» и определяет
         порядок обработки и защиты персональной информации пользователей сайта и иных сервисов Оператора (далее —

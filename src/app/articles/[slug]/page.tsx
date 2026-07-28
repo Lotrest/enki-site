@@ -24,13 +24,16 @@ export async function generateMetadata({
   const article = getArticleBySlug(slug);
   if (!article) return {};
 
+  const metaTitle = article.metaTitle ?? article.title;
+  const metaDescription = article.metaDescription ?? article.excerpt;
+
   return {
-    title: article.title,
-    description: article.excerpt,
+    title: metaTitle,
+    description: metaDescription,
     alternates: { canonical: `/articles/${article.slug}` },
     openGraph: {
-      title: article.title,
-      description: article.excerpt,
+      title: metaTitle,
+      description: metaDescription,
       url: `${SITE_URL}/articles/${article.slug}`,
       type: "article",
       publishedTime: article.date,

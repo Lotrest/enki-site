@@ -76,7 +76,7 @@ export function articleJsonLd(article: Article) {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: article.title,
-    description: article.excerpt,
+    description: article.metaDescription ?? article.excerpt,
     image: `${SITE_URL}/articles/${article.slug}/opengraph-image`,
     datePublished: article.date,
     dateModified: article.date,

@@ -3,7 +3,8 @@ import { LegalLayout } from "@/components/legal/LegalLayout";
 import { SITE_URL } from "@/lib/constants";
 
 const title = "Пользовательское соглашение";
-const description = "Пользовательское соглашение сайта компании ЭНКИ.";
+const description =
+  "Пользовательское соглашение сайта ООО «ЭНКИ»: условия использования сайта и сервисов, права и обязанности сторон, порядок работы с заявками.";
 
 export const metadata: Metadata = {
   title,
@@ -21,7 +22,11 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalLayout title="Пользовательское соглашение ООО «ЭНКИ»">
+    <LegalLayout
+      title="Пользовательское соглашение ООО «ЭНКИ»"
+      path="/terms"
+      breadcrumbName="Пользовательское соглашение"
+    >
       <h2 className="text-xl font-semibold text-ink">1. Общие положения</h2>
       <p>
         1.1. Настоящее Пользовательское соглашение (далее — «Соглашение») регулирует отношения между пользователем

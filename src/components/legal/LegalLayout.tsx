@@ -1,18 +1,33 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/seo";
+import { SITE_URL } from "@/lib/constants";
 
 export function LegalLayout({
   title,
   subtitle,
+  path,
+  breadcrumbName,
   children,
 }: {
   title: string;
   subtitle?: string;
+  path?: string;
+  breadcrumbName?: string;
   children: React.ReactNode;
 }) {
   return (
     <section className="bg-bg pt-40 pb-24">
+      {path && (
+        <JsonLd
+          data={breadcrumbJsonLd([
+            { name: "Главная", url: SITE_URL },
+            { name: breadcrumbName ?? title, url: `${SITE_URL}${path}` },
+          ])}
+        />
+      )}
       <Container>
         <div className="mx-auto max-w-3xl">
           <Link
