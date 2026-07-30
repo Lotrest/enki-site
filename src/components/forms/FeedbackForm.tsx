@@ -4,10 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { feedbackFormSchema, type FeedbackFormValues } from "@/lib/validation/contact";
 import { submitLead } from "@/lib/api/leads";
 import { Button } from "@/components/ui/Button";
+import { COMPANY } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 const inputClasses =
@@ -15,6 +16,7 @@ const inputClasses =
 
 export function FeedbackForm() {
   const [status, setStatus] = useState<"idle" | "success">("idle");
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const {
     register,
     handleSubmit,
@@ -23,6 +25,7 @@ export function FeedbackForm() {
   } = useForm<FeedbackFormValues>({ resolver: zodResolver(feedbackFormSchema) });
 
   async function onSubmit(values: FeedbackFormValues) {
+    setSubmitError(null);
     const result = await submitLead({
       applicantType: "individual",
       name: `${values.name} ${values.surname}`.trim(),
@@ -34,7 +37,9 @@ export function FeedbackForm() {
     if (result.ok) {
       setStatus("success");
       reset();
+      return;
     }
+    setSubmitError(result.message);
   }
 
   if (status === "success") {
@@ -95,6 +100,18 @@ export function FeedbackForm() {
         </Link>
       </label>
       {errors.consent && <p className="text-xs text-primary">{errors.consent.message}</p>}
+
+      {submitError && (
+        <div className="flex items-start gap-2.5 rounded-2xl bg-primary/10 p-4 text-sm text-ink">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+          <span>
+            {submitError}{" "}
+            <a href={COMPANY.phoneHref} className="font-medium underline underline-offset-2">
+              {COMPANY.phone}
+            </a>
+          </span>
+        </div>
+      )}
 
       <Button type="submit" size="lg" className="w-full justify-center" disabled={isSubmitting}>
         {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}

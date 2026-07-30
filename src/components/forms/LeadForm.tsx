@@ -4,11 +4,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { applicantTypes, leadFormSchema, type LeadFormValues } from "@/lib/validation/lead";
 import { submitLead } from "@/lib/api/leads";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { COMPANY } from "@/lib/constants";
 import { PREFILL_LEAD_EVENT } from "@/lib/events";
 
 const inputClasses =
@@ -29,6 +30,7 @@ export function LeadForm({
   className?: string;
 }) {
   const [status, setStatus] = useState<"idle" | "success">("idle");
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const {
     register,
     handleSubmit,
@@ -54,11 +56,14 @@ export function LeadForm({
   const errorClass = "mt-1.5 text-xs text-primary";
 
   async function onSubmit(values: LeadFormValues) {
+    setSubmitError(null);
     const result = await submitLead(values);
     if (result.ok) {
       setStatus("success");
       reset();
+      return;
     }
+    setSubmitError(result.message);
   }
 
   if (status === "success") {
@@ -166,6 +171,23 @@ export function LeadForm({
         </div>
         {errors.consent && <p className={errorClass}>{errors.consent.message}</p>}
       </div>
+
+      {submitError && (
+        <div
+          className={cn(
+            "flex items-start gap-2.5 rounded-2xl p-4 text-sm sm:col-span-2",
+            dark ? "bg-primary/15 text-white" : "bg-primary/10 text-ink",
+          )}
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+          <span>
+            {submitError}{" "}
+            <a href={COMPANY.phoneHref} className="font-medium underline underline-offset-2">
+              {COMPANY.phone}
+            </a>
+          </span>
+        </div>
+      )}
 
       <div className="sm:col-span-2">
         <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={isSubmitting}>

@@ -5,19 +5,31 @@ export interface SubmitLeadResult {
   message: string;
 }
 
+const FALLBACK_ERROR = "Не удалось отправить заявку. Позвоните нам, пожалуйста.";
+
 /**
- * Единая точка отправки заявки. На этапе 1 имитирует запрос к API.
- * На этапе 2 заменяется на вызов FastAPI-эндпоинта, который сохраняет
- * заявку в PostgreSQL и/или пересылает её в Bitrix24 — форма и
- * валидация при этом не меняются.
+ * Единая точка отправки заявки для всех форм сайта.
+ *
+ * Уходит на собственный эндпоинт /api/lead, а он уже передаёт заявку
+ * в Bitrix24. Напрямую в Битрикс из браузера обращаться нельзя —
+ * в вебхуке лежит токен доступа к CRM.
  */
 export async function submitLead(values: LeadFormValues): Promise<SubmitLeadResult> {
-  await new Promise((resolve) => setTimeout(resolve, 700));
+  try {
+    const response = await fetch("/api/lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(values),
+    });
 
-  console.info("[lead:submit]", values);
+    const data = (await response.json().catch(() => null)) as SubmitLeadResult | null;
 
-  return {
-    ok: true,
-    message: "Заявка принята. Мы свяжемся с вами в ближайшее время.",
-  };
+    if (!response.ok || !data?.ok) {
+      return { ok: false, message: data?.message ?? FALLBACK_ERROR };
+    }
+
+    return { ok: true, message: data.message || "Заявка принята." };
+  } catch {
+    return { ok: false, message: "Нет связи с сервером. Проверьте интернет или позвоните нам." };
+  }
 }

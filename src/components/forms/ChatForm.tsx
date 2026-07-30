@@ -3,16 +3,18 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { chatFormSchema, type ChatFormValues } from "@/lib/validation/contact";
 import { submitLead } from "@/lib/api/leads";
 import { Button } from "@/components/ui/Button";
+import { COMPANY } from "@/lib/constants";
 
 const inputClasses =
   "w-full rounded-2xl border border-black/10 bg-white px-4 py-3 text-sm text-ink placeholder:text-ink/40 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20";
 
 export function ChatForm() {
   const [status, setStatus] = useState<"idle" | "success">("idle");
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const {
     register,
     handleSubmit,
@@ -21,6 +23,7 @@ export function ChatForm() {
   } = useForm<ChatFormValues>({ resolver: zodResolver(chatFormSchema) });
 
   async function onSubmit(values: ChatFormValues) {
+    setSubmitError(null);
     const result = await submitLead({
       applicantType: "individual",
       name: values.name,
@@ -30,7 +33,9 @@ export function ChatForm() {
     if (result.ok) {
       setStatus("success");
       reset();
+      return;
     }
+    setSubmitError(result.message);
   }
 
   if (status === "success") {
@@ -56,6 +61,18 @@ export function ChatForm() {
         <input className={inputClasses} placeholder="Телефон *" {...register("phone")} />
         {errors.phone && <p className="mt-1.5 text-xs text-primary">{errors.phone.message}</p>}
       </div>
+
+      {submitError && (
+        <div className="flex items-start gap-2.5 rounded-2xl bg-primary/10 p-4 text-sm text-ink">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+          <span>
+            {submitError}{" "}
+            <a href={COMPANY.phoneHref} className="font-medium underline underline-offset-2">
+              {COMPANY.phone}
+            </a>
+          </span>
+        </div>
+      )}
 
       <Button type="submit" size="lg" className="w-full justify-center" disabled={isSubmitting}>
         {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
