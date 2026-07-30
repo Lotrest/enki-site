@@ -9,7 +9,7 @@ import { BuildingArt } from "@/components/ui/BuildingArt";
 import { AnimatedReveal } from "@/components/ui/AnimatedReveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { LeadForm } from "@/components/forms/LeadForm";
-import { ServiceCalculator } from "@/components/sections/ServiceCalculator";
+import { Calculator } from "@/components/sections/Calculator";
 import { ServiceFaq } from "@/components/sections/ServiceFaq";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/seo";
@@ -22,6 +22,11 @@ import {
   getServiceBySlug,
   services,
 } from "@/lib/data/services";
+import {
+  constructionControlCalcConfig,
+  objectCalcConfigs,
+  surveysCalcConfig,
+} from "@/lib/calculator/configs";
 import { SITE_URL } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
@@ -84,7 +89,18 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   const related = getRelatedServices(slug);
   const showCalculator = service.category === CAT_COMMERCIAL || service.category === CAT_RESIDENTIAL;
-  const categoryServices = showCalculator ? services.filter((item) => item.category === service.category) : [];
+
+  // Строительный контроль считается по абонементной схеме, изыскания — по своей,
+  // остальные услуги используют общий калькулятор с выбором типа объекта.
+  const isConstructionControl = service.slug.startsWith("stroykontrol-");
+  const calculatorConfigs = isConstructionControl
+    ? [constructionControlCalcConfig]
+    : service.category === CAT_SURVEYS
+      ? [surveysCalcConfig]
+      : showCalculator
+        ? objectCalcConfigs
+        : [];
+  const initialConfigId = service.category === CAT_COMMERCIAL ? "commercial" : "apartment";
 
   const categorySlug = categorySlugs[service.category];
   const backHref = categorySlug ? `/services/category/${categorySlug}` : "/#services";
@@ -287,7 +303,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </Container>
       </section>
 
-      {showCalculator && <ServiceCalculator services={categoryServices} initialSlug={service.slug} />}
+      {calculatorConfigs.length > 0 && (
+        <Calculator configs={calculatorConfigs} initialConfigId={initialConfigId} />
+      )}
 
       {service.faq && service.faq.length > 0 && (
         <section className="bg-white py-20 sm:py-28">

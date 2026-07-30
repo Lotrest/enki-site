@@ -8,9 +8,17 @@ import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 import { AnimatedReveal } from "@/components/ui/AnimatedReveal";
 import { LeadForm } from "@/components/forms/LeadForm";
+import { Calculator } from "@/components/sections/Calculator";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/seo";
-import { categorySlugs, getCategoryByCategorySlug, getServicesByCategorySlug } from "@/lib/data/services";
+import {
+  CAT_COMMERCIAL,
+  CAT_SURVEYS,
+  categorySlugs,
+  getCategoryByCategorySlug,
+  getServicesByCategorySlug,
+} from "@/lib/data/services";
+import { objectCalcConfigs, surveysCalcConfig } from "@/lib/calculator/configs";
 import { SITE_URL } from "@/lib/constants";
 
 const categoryHeroImages: Record<string, string> = {
@@ -70,6 +78,9 @@ export default async function ServiceCategoryPage({ params }: { params: Promise<
 
   const items = getServicesByCategorySlug(categorySlug);
   const heroImage = categoryHeroImages[categorySlug];
+
+  const calculatorConfigs = category === CAT_SURVEYS ? [surveysCalcConfig] : objectCalcConfigs;
+  const initialConfigId = category === CAT_COMMERCIAL ? "commercial" : "apartment";
 
   return (
     <>
@@ -132,6 +143,8 @@ export default async function ServiceCategoryPage({ params }: { params: Promise<
           </div>
         </Container>
       </section>
+
+      <Calculator configs={calculatorConfigs} initialConfigId={initialConfigId} />
 
       <section id="request" className="bg-white py-20 sm:py-28">
         <Container>
