@@ -1016,5 +1016,16 @@ export function getRelatedServices(slug: string, limit = 3) {
       .map((relatedSlug) => getServiceBySlug(relatedSlug))
       .filter((item): item is ServiceItem => Boolean(item));
   }
-  return services.filter((s) => s.slug !== slug && s.category === current.category).slice(0, limit);
+
+  // По кругу внутри категории, а не первые три подряд: иначе все ссылки
+  // достаются началу списка, а услуги из хвоста остаются без входящих.
+  const sameCategory = services.filter((service) => service.category === current.category);
+  const index = sameCategory.findIndex((service) => service.slug === slug);
+  if (index === -1) return sameCategory.slice(0, limit);
+
+  const count = Math.min(limit, sameCategory.length - 1);
+  return Array.from(
+    { length: count },
+    (_, offset) => sameCategory[(index + 1 + offset) % sameCategory.length],
+  );
 }

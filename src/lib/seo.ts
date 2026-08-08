@@ -1,4 +1,4 @@
-import { COMPANY, SITE_NAME, SITE_URL } from "@/lib/constants";
+import { COMPANY, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/constants";
 import type { Article, ServiceItem } from "@/types";
 
 const PLACEHOLDER_SOCIALS = ["https://t.me/", "https://vk.com/", "https://max.ru/"];
@@ -21,19 +21,30 @@ export function organizationJsonLd() {
     "@type": "LocalBusiness",
     "@id": `${SITE_URL}/#organization`,
     name: SITE_NAME,
+    // Старый сайт много лет писался латиницей — помогает по брендовым запросам
+    alternateName: "ENKI",
     legalName: `ООО «${SITE_NAME}»`,
+    description: SITE_DESCRIPTION,
     url: SITE_URL,
     logo: `${SITE_URL}/icon.png`,
     image: `${SITE_URL}/opengraph-image`,
     email: COMPANY.email,
     telephone: COMPANY.phone,
     priceRange: "₽₽",
+    // Разбито на поля, а не свалено одной строкой: так поисковики
+    // достоверно понимают город, а не угадывают его из текста.
     address: {
       "@type": "PostalAddress",
-      streetAddress: COMPANY.address,
+      postalCode: COMPANY.postalCode,
+      addressLocality: COMPANY.city,
+      addressRegion: COMPANY.region,
+      streetAddress: COMPANY.street,
       addressCountry: "RU",
     },
-    areaServed: "RU",
+    areaServed: [
+      { "@type": "City", name: "Москва" },
+      { "@type": "AdministrativeArea", name: "Московская область" },
+    ],
     taxID: COMPANY.inn,
     vatID: COMPANY.kpp,
     openingHoursSpecification: [

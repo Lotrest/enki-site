@@ -78,6 +78,9 @@ const articlesData: Article[] = [
   {
     slug: "ne-veshayte-lyustru",
     title: "Не вешайте люстру",
+    // Заголовок статьи короткий и без ключевых слов — в выдаче
+    // «Не вешайте люстру — ЭНКИ» ни о чём не говорит и ничего не ловит
+    metaTitle: "Не вешайте люстру: как проверить натяжной потолок",
     excerpt: "Как профессионально проверить натяжные потолки в новостройке перед подписанием акта",
     category: "Приёмка",
     date: "2026-03-18",
@@ -379,6 +382,18 @@ export function getArticleBySlug(slug: string) {
   return articles.find((article) => article.slug === slug);
 }
 
+/**
+ * Подбирает статьи для блока «Похожие».
+ *
+ * Идём по списку по кругу от текущей, а не берём первые три подряд:
+ * при выборке «первых трёх» все ссылки достаются самым свежим статьям,
+ * а старые остаются вообще без входящих ссылок и хуже индексируются.
+ * Круговой обход даёт каждой статье поровну и входящих, и исходящих.
+ */
 export function getRelatedArticles(slug: string, limit = 3) {
-  return articles.filter((a) => a.slug !== slug).slice(0, limit);
+  const index = articles.findIndex((article) => article.slug === slug);
+  if (index === -1) return articles.slice(0, limit);
+
+  const count = Math.min(limit, articles.length - 1);
+  return Array.from({ length: count }, (_, offset) => articles[(index + 1 + offset) % articles.length]);
 }
